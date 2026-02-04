@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala Fat Loss Diet Creator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>Fat Loss Plan</h1>
+            <p>Your personalized path to a healthier you</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section id="input-section" class="card fade-in">
+                <h2>Health Profile</h2>
+                <form id="diet-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" min="15" max="90" required placeholder="Years">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="gender">Gender</label>
+                            <select id="gender" required>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="height">Height (cm)</label>
+                            <input type="number" id="height" min="100" max="250" required placeholder="cm">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="weight">Weight (kg)</label>
+                            <input type="number" id="weight" min="30" max="200" required placeholder="kg">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="activity">Activity Level</label>
+                            <select id="activity" required>
+                                <option value="1.2">Sedentary (Little or no exercise)</option>
+                                <option value="1.375">Lightly Active (1-3 days/week)</option>
+                                <option value="1.55">Moderately Active (3-5 days/week)</option>
+                                <option value="1.725">Very Active (6-7 days/week)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goal">Goal Speed</label>
+                            <select id="goal" required>
+                                <option value="0.25">Slow & Steady (0.25 kg/week)</option>
+                                <option value="0.5">Recommended (0.5 kg/week)</option>
+                                <option value="0.75">Aggressive (0.75 kg/week)</option>
+                                <option value="1.0">Very Aggressive (1 kg/week)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Food Preference</label>
+                            <div class="radio-group">
+                                <label class="radio-card">
+                                    <input type="radio" name="preference" value="non-veg" checked>
+                                    <span>Non-Veg</span>
+                                </label>
+                                <label class="radio-card">
+                                    <input type="radio" name="preference" value="veg">
+                                    <span>Vegetarian</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Generate My Plan</button>
+                </form>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Curating your Kerala diet plan...</p>
+            </div>
+
+            <!-- Results Section -->
+            <section id="result-section" class="hidden fade-in">
+                <div class="summary-card">
+                    <div class="metric">
+                        <span class="label">Daily Calorie Target</span>
+                        <span class="value" id="cal-target">--</span>
+                    </div>
+                    <div class="metric">
+                        <span class="label">Daily Water Intake</span>
+                        <span class="value" id="water-target">--</span>
+                    </div>
+                </div>
+
+                <div class="week-plan">
+                    <h3>Your 7-Day Plan</h3>
+                    <div id="plan-container" class="plan-grid">
+                        <!-- Cards will be injected here -->
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="regenerate-btn" class="btn-secondary">Generate Again</button>
+                    <button id="reset-btn" class="btn-text">Start Over</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
